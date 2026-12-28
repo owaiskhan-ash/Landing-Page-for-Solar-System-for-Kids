@@ -63,6 +63,38 @@ export function SiteNav({ activeAct }: { activeAct: number }) {
   );
 }
 
+/** Short labels for the mobile chapter bar (ACTS short labels are too long). */
+const MOBILE_CHAPTER_LABELS = ["Launch", "Sun", "Worlds", "POV", "Why SOL", "Blast off"];
+
+/**
+ * Mobile-only bottom chapter bar (≤820px, see landing.css).
+ * The top nav links and the side journey rail are hidden on phones, so this
+ * bar is the only way to jump between chapters — and it doubles as a
+ * progress indicator for the 6-act journey. Thumb-reachable, 44px targets.
+ */
+export function MobileChapterBar({ activeAct }: { activeAct: number }) {
+  return (
+    <nav className="chapter-bar" aria-label="Chapters">
+      {ACTS.map((act, index) => (
+        <button
+          key={act.id}
+          type="button"
+          className={`chapter-item ${index === activeAct ? "is-active" : ""}`}
+          onClick={() => goToAct(act.id)}
+          aria-current={index === activeAct ? "step" : undefined}
+          aria-label={`Chapter ${index + 1}: ${act.label}`}
+        >
+          <span className="chapter-num">0{index + 1}</span>
+          <span className="chapter-label">
+            {MOBILE_CHAPTER_LABELS[index] ?? act.short}
+          </span>
+          <span className="chapter-dot" aria-hidden="true" />
+        </button>
+      ))}
+    </nav>
+  );
+}
+
 export function JourneyRail({ activeAct }: { activeAct: number }) {
   return (
     <nav className="journey-rail" aria-label="Chapters">
