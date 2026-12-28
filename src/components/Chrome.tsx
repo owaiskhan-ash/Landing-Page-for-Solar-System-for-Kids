@@ -1,5 +1,6 @@
 import { ACTS, goToAct, goToT, type ActId } from "@/lib/journey";
 import { ArrowUpRight } from "./Icons";
+import { SolLogo } from "./Logo";
 
 const NAV_LINKS: { id: ActId; label: string }[] = [
   { id: "sun", label: "The Sun" },
@@ -27,26 +28,7 @@ export function SiteNav({ activeAct }: { activeAct: number }) {
         onClick={() => goToT(0)}
         aria-label="SOL — back to the beginning"
       >
-        <span className="brand-glyph" aria-hidden="true">
-          <svg viewBox="0 0 32 32" fill="none">
-            <circle cx="16" cy="16" r="5.2" fill="currentColor" />
-            <ellipse
-              cx="16"
-              cy="16"
-              rx="13"
-              ry="5"
-              stroke="currentColor"
-              strokeOpacity="0.5"
-              strokeWidth="1.1"
-              transform="rotate(-24 16 16)"
-            />
-            <circle cx="26.7" cy="10.5" r="1.9" fill="#ffb15c" />
-          </svg>
-        </span>
-        <span className="brand-words">
-          <span className="brand-name">SOL</span>
-          <span className="brand-sub">Solar System for Kids</span>
-        </span>
+        <SolLogo className="brand-logo" decorative />
       </button>
 
       <nav className="nav-links" aria-label="Primary">
@@ -121,12 +103,11 @@ export function Loader({
       aria-label="Loading the solar system"
     >
       <div className="loader-inner">
-        <div className="loader-orbit" aria-hidden="true">
-          <svg viewBox="0 0 220 220" fill="none">
+        <div className="loader-stage">
+          <svg className="loader-halo" viewBox="0 0 220 220" fill="none" aria-hidden="true">
             <circle className="loader-ring loader-ring--a" cx="110" cy="110" r="96" />
             <circle className="loader-ring loader-ring--b" cx="110" cy="110" r="66" />
             <circle className="loader-ring loader-ring--c" cx="110" cy="110" r="38" />
-            <circle cx="110" cy="110" r="17" className="loader-sun" />
             <g className="loader-planet loader-planet--a">
               <circle cx="110" cy="14" r="4.2" className="loader-dot" />
             </g>
@@ -137,8 +118,8 @@ export function Loader({
               <circle cx="110" cy="72" r="2.4" className="loader-dot loader-dot--cream" />
             </g>
           </svg>
+          <SolLogo className="loader-word" decorative />
         </div>
-        <div className="loader-brand">SOL</div>
         <div className="loader-title">Calibrating the solar system</div>
         <div className="loader-bar" aria-hidden="true">
           <i />

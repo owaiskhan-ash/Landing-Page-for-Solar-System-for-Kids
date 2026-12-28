@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 293 82" role="img" aria-label="SOL">
+  <title>SOL</title>
+  <rect width="293" height="82" fill="#04060b"/>
+  <text x="0" y="76" font-family="'Josefin Sans','Josefin Sans Variable',sans-serif" font-size="100" font-weight="200" fill="#f3eee4">S</text>
+  <circle cx="144.5" cy="39.5" r="36.5" fill="none" stroke="#f3eee4" stroke-width="3.0"/>
+  <circle cx="133.5" cy="25.5" r="2.2" fill="#ffb15c"/>
+  <text x="233" y="76" font-family="'Josefin Sans','Josefin Sans Variable',sans-serif" font-size="100" font-weight="200" fill="#f3eee4">L</text>
+</svg>
