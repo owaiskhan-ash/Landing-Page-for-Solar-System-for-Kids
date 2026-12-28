@@ -348,6 +348,57 @@ svg {
   letter-spacing: 0.22em;
   color: var(--paper);
 }
+/* SOL wordmark — font-set logo (see src/components/Logo.tsx).
+   The ring-O stroke/dot are drawn, S/L are live Josefin Sans Light text,
+   so the logo is always in the app's own typeface. */
+.sol-wordmark {
+  display: block;
+  overflow: visible;
+}
+.sol-wordmark text {
+  font-family: var(--font-display);
+  font-size: 100px;
+  font-weight: 200;
+  fill: currentColor;
+}
+.sol-logo {
+  display: block;
+  overflow: visible;
+}
+.sol-tagline {
+  font-family: var(--font-mono);
+  font-size: 17.5px;
+  fill: rgba(var(--paper-rgb), 0.58);
+}
+.sol-o-dot {
+  fill: var(--amber);
+  animation: starTwinkle 3.2s ease-in-out infinite;
+}
+.sol-mark {
+  display: block;
+  overflow: visible;
+}
+.sol-mark .sol-o-dot {
+  fill: var(--amber);
+}
+.brand-word {
+  height: 25px;
+  width: auto;
+  color: var(--paper);
+}
+.brand-logo {
+  height: 38px;
+  width: auto;
+  color: var(--paper);
+}
+@keyframes starTwinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sol-o-dot { animation: none !important; }
+}
+
 .brand-sub {
   font-family: var(--font-mono);
   font-size: 8px;
@@ -2504,6 +2555,31 @@ svg {
   letter-spacing: 0.42em;
   color: var(--paper);
 }
+.loader-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(430px, 86vw);
+  padding: 34px 0 10px;
+}
+.loader-halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(370px, 80vw);
+  height: auto;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.loader-word {
+  position: relative;
+  width: min(340px, 66vw);
+  height: auto;
+  color: var(--paper);
+  filter: drop-shadow(0 6px 30px rgba(3, 5, 10, 0.55));
+}
 .loader-title {
   font-family: var(--font-serif);
   font-style: italic;
@@ -2695,6 +2771,12 @@ svg {
   }
   .brand-name {
     font-size: 18px;
+  }
+  .brand-word {
+    height: 21px;
+  }
+  .brand-logo {
+    height: 32px;
   }
   .brand-sub {
     display: none;
