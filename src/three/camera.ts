@@ -110,7 +110,7 @@ function poseWorlds(
   const composeX = -(1 - pf) * 0.115 * d;
   // On portrait, look slightly below the planet center so the globe sits higher
   // in the open space above the bottom world card HUD.
-  const composeY = lerp(-0.022, -0.095, pf) * d;
+  const composeY = lerp(-0.022, -0.068, pf) * d;
 
   p.x = base[0] + camX;
   p.y = camY;
