@@ -74,7 +74,7 @@ export function HeroAct({
         <p className="hero-lede fade-up" style={delayStyle(0.36)}>
           An immersive 3D solar system that turns “what’s out there?” into a
           universe kids can touch. Fly past Saturn, stand on the Moon and follow
-          real spacecraft — right from a phone or browser.
+          real spacecraft, right from a phone or browser.
         </p>
 
         <div className="hero-actions fade-up" style={delayStyle(0.46)}>
@@ -140,7 +140,7 @@ export function HeroAct({
 
 const SUN_FACTS = [
   "The Sun is so big that about 1.3 million Earths could fit inside it.",
-  "It has been shining for 4.6 billion years — and has roughly 5 billion more to go.",
+  "It has been shining for 4.6 billion years, and has roughly 5 billion more to go.",
   "Sunlight takes 8 minutes and 20 seconds to travel from the Sun to Earth.",
 ];
 
@@ -168,8 +168,8 @@ export function SunAct({ active }: { active: boolean }) {
         </h2>
 
         <p className="lede fade-up" style={delayStyle(0.18)}>
-          Every world in our solar system — including the one you’re standing on
-          — is riding an orbit around this ordinary, extraordinary star.
+          Every world in our solar system, including the one you’re standing on,
+          is riding an orbit around this ordinary, extraordinary star.
         </p>
 
         <dl className="sun-stats fade-up" style={delayStyle(0.28)}>
@@ -312,7 +312,7 @@ export function WorldsAct({
         </h2>
 
         <p className="lede worlds-lede fade-up" style={delayStyle(0.16)}>
-          From sun-scorched Mercury to windswept Neptune — get close enough to
+          From sun-scorched Mercury to windswept Neptune. Get close enough to
           count the storms.
         </p>
 
@@ -416,7 +416,7 @@ export function WorldsAct({
 
       <div className="worlds-hint fade-up" style={delayStyle(0.5)} aria-hidden="true">
         <MouseIcon size={14} />
-        Move your cursor — the camera follows
+        Move your cursor, the camera follows
       </div>
 
       <div className="worlds-ghost" aria-hidden="true">
@@ -670,7 +670,7 @@ export function FeaturesAct({
             <h3 className="fc-title">28 objects. Zero dead ends.</h3>
             <p className="fc-body">
               The Sun, eight planets, five dwarf planets, ten moons and four
-              real spacecraft — all in one place, all one tap away.
+              real spacecraft, all in one place, all one tap away.
             </p>
             <div className="fc-tags">
               <span>23 walkable worlds</span>
@@ -810,7 +810,7 @@ export function FeaturesAct({
           <h3 className="fc-title">Made for ages 6–12.</h3>
           <p className="fc-body">
             Big touch targets, read-along facts and gentle pacing. No ads, no
-            chat, no surprise purchases — just space.
+            chat, no surprise purchases. Just space.
           </p>
           <div className="fc-tags">
             <span>No ads</span>
@@ -878,7 +878,7 @@ export function FinaleAct({ active }: { active: boolean }) {
 
         <p className="lede fade-up" style={delayStyle(0.18)}>
           Give your explorer a universe to grow into. Start free with the Sun,
-          Earth and Moon — then unlock all 28 objects and 23 worlds with SOL+.
+          Earth and Moon, then unlock all 28 objects and 23 worlds with SOL+.
         </p>
 
         {status === "done" ? (
@@ -983,7 +983,7 @@ export function FinaleAct({ active }: { active: boolean }) {
         </div>
 
         <div className="finale-planets fade-up" style={delayStyle(0.5)}>
-          <span className="finale-planets-label">Meet the planets — tap to visit</span>
+          <span className="finale-planets-label">Meet the planets. Tap to visit</span>
           <div className="finale-chips">
             {WORLDS.map((world, index) => (
               <button

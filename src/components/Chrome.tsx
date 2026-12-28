@@ -26,7 +26,7 @@ export function SiteNav({ activeAct }: { activeAct: number }) {
         type="button"
         className="brand"
         onClick={() => goToT(0)}
-        aria-label="SOL — back to the beginning"
+        aria-label="SOL, back to the beginning"
       >
         <SolLogo className="brand-logo" decorative />
       </button>

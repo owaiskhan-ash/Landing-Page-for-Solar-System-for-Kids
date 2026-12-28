@@ -68,7 +68,7 @@ export function SolLogo({ className, decorative = false }: LogoProps) {
       className={`sol-logo${className ? ` ${className}` : ""}`}
       viewBox="0 0 293 112"
       role={decorative ? undefined : "img"}
-      aria-label={decorative ? undefined : "SOL — Solar System for Kids"}
+      aria-label={decorative ? undefined : "SOL: Solar System for Kids"}
       aria-hidden={decorative || undefined}
       focusable="false"
     >

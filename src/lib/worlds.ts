@@ -79,7 +79,7 @@ export const WORLDS: WorldDef[] = [
     au: "0.72",
     accent: "#f4c27a",
     blurb:
-      "Earth's fiery twin, hidden under thick golden clouds — and the hottest planet of all.",
+      "Earth's fiery twin, hidden under thick golden clouds, and the hottest planet of all.",
     stats: [
       { label: "Width", value: "12,104 km" },
       { label: "Day", value: "243 Earth days" },
@@ -204,7 +204,7 @@ export const WORLDS: WorldDef[] = [
     au: "9.58",
     accent: "#f1d8a4",
     blurb:
-      "Famous for its glittering rings — billions of pieces of ice, each on its own orbit.",
+      "Famous for its glittering rings: billions of pieces of ice, each on its own orbit.",
     stats: [
       { label: "Width", value: "116,460 km" },
       { label: "Day", value: "10h 33m" },
