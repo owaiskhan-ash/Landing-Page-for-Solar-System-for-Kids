@@ -2913,7 +2913,7 @@ svg {
     left: var(--pad);
     right: var(--pad);
     top: auto;
-    bottom: clamp(74px, 9.5vh, 96px);
+    bottom: calc(var(--bar-safe) + clamp(98px, 12.5vh, 120px));
     width: auto;
     transform: none;
   }
@@ -3516,7 +3516,7 @@ svg {
     font-size: clamp(1.8rem, 7.8vw, 2.3rem);
   }
   .hero-copy {
-    bottom: clamp(70px, 10vh, 92px);
+    bottom: calc(var(--bar-safe) + clamp(92px, 12vh, 112px));
   }
   .hero-lede {
     -webkit-line-clamp: 2;
