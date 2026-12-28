@@ -24,6 +24,11 @@ const delayStyle = (seconds: number) =>
 
 const worldTarget = (index: number) => () => goToWorld(index);
 
+/** True on touch-first devices (phones/tablets) — used for copy + focus hints. */
+const isCoarsePointer = () =>
+  typeof window !== "undefined" &&
+  window.matchMedia("(pointer: coarse)").matches;
+
 /* ===================================================================== hero */
 
 export function HeroAct({
@@ -100,7 +105,7 @@ export function HeroAct({
       </div>
 
       <div className="hero-scroll" aria-hidden="true">
-        <span>Scroll to explore</span>
+        <span>{isCoarsePointer() ? "Swipe up to explore" : "Scroll to explore"}</span>
         <span className="scroll-track">
           <i />
         </span>
@@ -249,7 +254,7 @@ export function SunAct({ active }: { active: boolean }) {
       </div>
 
       <div className="scroll-hint fade-up" style={delayStyle(0.6)} aria-hidden="true">
-        <span>Keep scrolling</span>
+        <span>{isCoarsePointer() ? "Keep swiping" : "Keep scrolling"}</span>
         <i />
       </div>
     </section>
@@ -266,6 +271,24 @@ export function WorldsAct({
   activeWorld: number;
 }) {
   const planet = WORLDS[activeWorld];
+  const goPrevWorld = () => goToWorld((activeWorld + WORLDS.length - 1) % WORLDS.length);
+  const goNextWorld = () => goToWorld((activeWorld + 1) % WORLDS.length);
+
+  // Horizontal swipe on the card moves between worlds (touch-first).
+  const swipeStartX = useRef<number | null>(null);
+  const onCardTouchStart = (event: React.TouchEvent) => {
+    swipeStartX.current = event.touches[0]?.clientX ?? null;
+  };
+  const onCardTouchEnd = (event: React.TouchEvent) => {
+    const startX = swipeStartX.current;
+    swipeStartX.current = null;
+    if (startX === null) return;
+    const endX = event.changedTouches[0]?.clientX ?? startX;
+    const dx = endX - startX;
+    if (Math.abs(dx) < 42) return;
+    if (dx < 0) goNextWorld();
+    else goPrevWorld();
+  };
 
   return (
     <section
@@ -315,7 +338,13 @@ export function WorldsAct({
           ))}
         </ul>
 
-        <article key={planet.id} className="world-card" aria-live="polite">
+        <article
+          key={planet.id}
+          className="world-card"
+          aria-live="polite"
+          onTouchStart={onCardTouchStart}
+          onTouchEnd={onCardTouchEnd}
+        >
           <div className="world-card-top">
             <span className="world-card-index">0{activeWorld + 1}</span>
             <span className="world-tag">{planet.tag}</span>
@@ -343,6 +372,29 @@ export function WorldsAct({
                 {world.name}
               </button>
             ))}
+          </div>
+          <div className="world-nav">
+            <button
+              type="button"
+              className="world-nav-btn"
+              onClick={goPrevWorld}
+              aria-label={`Previous world: ${WORLDS[(activeWorld + WORLDS.length - 1) % WORLDS.length].name}`}
+            >
+              <ChevronLeft size={16} />
+              <span>Prev</span>
+            </button>
+            <span className="world-nav-count" aria-hidden="true">
+              0{activeWorld + 1} / 08
+            </span>
+            <button
+              type="button"
+              className="world-nav-btn"
+              onClick={goNextWorld}
+              aria-label={`Next world: ${WORLDS[(activeWorld + 1) % WORLDS.length].name}`}
+            >
+              <span>Next</span>
+              <ChevronRight size={16} />
+            </button>
           </div>
         </article>
       </div>
@@ -651,7 +703,9 @@ export function FeaturesAct({
                 setOpen(true);
               }}
               onFocus={() => setOpen(true)}
-              autoFocus={active}
+              /* No autofocus on touch: it pops the on-screen keyboard and
+                 covers the 3D view the user came to see. */
+              autoFocus={active && !isCoarsePointer()}
               onBlur={() => window.setTimeout(() => setOpen(false), 140)}
               onKeyDown={(event) => {
                 if (event.key === "Escape") {

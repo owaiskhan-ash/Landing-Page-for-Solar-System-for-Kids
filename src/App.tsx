@@ -22,7 +22,13 @@ import {
   SunAct,
   WorldsAct,
 } from "./components/Acts";
-import { JourneyRail, Loader, SiteNav, TopProgress } from "./components/Chrome";
+import {
+  JourneyRail,
+  Loader,
+  MobileChapterBar,
+  SiteNav,
+  TopProgress,
+} from "./components/Chrome";
 import { Scene } from "./three/Scene";
 
 export default function App() {
@@ -98,6 +104,12 @@ export default function App() {
     };
     onViewport();
     window.addEventListener("resize", onViewport, { passive: true });
+    window.addEventListener("orientationchange", onViewport, { passive: true });
+    // iOS Safari fires visualViewport resize as the URL bar shows/hides —
+    // tracking it keeps the 100vh acts from jumping.
+    window.visualViewport?.addEventListener("resize", onViewport, {
+      passive: true,
+    });
 
     let activeIndex = actIndexAt(journey.t);
     let activeWorldIndex = activeWorld;
