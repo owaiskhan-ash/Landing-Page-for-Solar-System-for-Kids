@@ -88,9 +88,9 @@ export function HeroAct({
         </div>
 
         <div className="hero-meta fade-up" style={delayStyle(0.56)}>
-          <span>Ages 6+</span>
+          <span>For kids</span>
           <i aria-hidden="true" />
-          <span>No ads</span>
+          <span>3D views</span>
           <i aria-hidden="true" />
           <span>No account needed</span>
         </div>
@@ -118,7 +118,7 @@ export function HeroAct({
           </div>
           <div>
             <dd>23</dd>
-            <dt>Walkable worlds</dt>
+            <dt>POV worlds</dt>
           </div>
           <div>
             <dd>17</dd>
@@ -138,7 +138,7 @@ export function HeroAct({
 /* ====================================================================== sun */
 
 const SUN_FACTS = [
-  "The Sun is so big that about 1.3 million Earths could fit inside it.",
+  "The Sun has about 1.3 million times the volume of Earth.",
   "It has been shining for 4.6 billion years, and has roughly 5 billion more to go.",
   "Sunlight takes 8 minutes and 20 seconds to travel from the Sun to Earth.",
 ];
@@ -242,13 +242,13 @@ export function SunAct({ active }: { active: boolean }) {
       <div className="sun-readout fade-up" style={delayStyle(0.52)} aria-hidden="true">
         <span className="readout-head">
           <i className="live-dot" />
-          Live telemetry
+          Sun facts
         </span>
         <span>
-          Corona <b>1,000,000°C</b>
+          Corona <b>~1,000,000°C</b>
         </span>
         <span>
-          Rotation <b>27 Earth days</b>
+          Rotation <b>25–35 days</b>
         </span>
       </div>
 
@@ -451,15 +451,15 @@ export function PovAct({
       <div className="pov-topline">
         <div className="eyebrow fade-up">
           <span className="eyebrow-index">04</span>
-          Surface POV · 23 walkable worlds
+          Surface POV · 23 POV worlds
         </div>
         <div className="pov-eva fade-up" style={delayStyle(0.1)} aria-hidden="true">
           <span>
             <i className="live-dot" />
             EVA-04
           </span>
-          <span>LOCAL 16:42</span>
-          <span className="pov-eva-hide">SUIT 100%</span>
+          <span>SIMULATION</span>
+          <span className="pov-eva-hide">POV MODE</span>
         </div>
       </div>
 
@@ -475,9 +475,8 @@ export function PovAct({
         </h2>
 
         <p className="lede fade-up" style={delayStyle(0.18)}>
-          Walk the ridges of Mars, drift through Titan’s orange haze, or watch
-          Jupiter rise from Europa’s ice. Every landing is a first-person view,
-          built from real planetary science.
+          Look up from Mars, peer through Titan’s orange haze or spot Jupiter
+          above Europa’s ice. Try four views here and explore 23 in SOL.
         </p>
 
         <p key={world.id} className="pov-line fade-up" style={delayStyle(0.26)}>
@@ -521,7 +520,7 @@ export function PovAct({
           <strong>{world.gravity}</strong>
         </div>
         <div className="pov-hud-cell">
-          <span className="hud-label">Day length</span>
+          <span className="hud-label">Rotation</span>
           <strong>{world.sol}</strong>
         </div>
         <div className="pov-compass" aria-hidden="true">
@@ -550,7 +549,7 @@ const SCALE_LABELS: { max: number; label: string; sub: string }[] = [
   { max: 20, label: "Sightseeing", sub: "Planets are larger than life. Distances are squeezed." },
   { max: 55, label: "Gallery view", sub: "Planets are a little larger than life. The gaps open up." },
   { max: 85, label: "Nearly real", sub: "The gaps between worlds feel truly enormous." },
-  { max: 101, label: "True to scale", sub: "1000 units = 1 AU. Space is mostly space." },
+  { max: 101, label: "True to scale", sub: "At true scale, Earth looks tiny beside the Sun." },
 ];
 
 export function FeaturesAct({
@@ -589,7 +588,7 @@ export function FeaturesAct({
 
   const q = query.trim().toLowerCase();
   const suggestions = SEARCH_OBJECTS.filter((obj) =>
-    ["saturn", "jwst", "europa"].includes(obj.label.toLowerCase())
+    ["saturn", "moon", "europa"].includes(obj.label.toLowerCase())
   );
   const results = (q
     ? SEARCH_OBJECTS.filter(
@@ -666,13 +665,13 @@ export function FeaturesAct({
               <span>01</span>
               <span className="fc-kicker">One connected universe</span>
             </div>
-            <h3 className="fc-title">43 objects. Zero dead ends.</h3>
+            <h3 className="fc-title">43 objects to explore.</h3>
             <p className="fc-body">
               Explore the Sun, eight planets, five dwarf planets, ten moons and
               17 spacecraft. Find Halley’s Comet and ʻOumuamua, too.
             </p>
             <div className="fc-tags">
-              <span>23 walkable worlds</span>
+              <span>23 POV worlds</span>
               <span>43 objects</span>
             </div>
           </div>
@@ -686,10 +685,10 @@ export function FeaturesAct({
             <span>02</span>
             <span className="fc-kicker">Instant search</span>
           </div>
-          <h3 className="fc-title">Jump to anything.</h3>
+          <h3 className="fc-title">Jump to a world.</h3>
           <form className="search-form" role="search" onSubmit={submitSearch}>
             <label className="sr-only" htmlFor="omni-search">
-              Search the solar system
+              Search this tour
             </label>
             <SearchIcon size={15} />
             <input
@@ -712,7 +711,7 @@ export function FeaturesAct({
                   inputRef.current?.blur();
                 }
               }}
-              placeholder="Try ‘Saturn’ or ‘JWST’…"
+              placeholder="Try ‘Saturn’ or ‘Titan’…"
               autoComplete="off"
               spellCheck={false}
             />
@@ -742,10 +741,10 @@ export function FeaturesAct({
           )}
           {open && q && results.length === 0 && (
             <div className="search-results search-results--empty">
-              Nothing by that name… yet. Try “Mars” or “JWST”.
+              Nothing by that name… yet. Try “Mars” or “Titan”.
             </div>
           )}
-          <p className="fc-footnote">Planets, moons, spacecraft and labs.</p>
+          <p className="fc-footnote">Search all 43 objects in the app.</p>
         </article>
 
         <article className="feature-card fade-up" style={cardDelay(0.26)}>
@@ -753,17 +752,17 @@ export function FeaturesAct({
             <span>03</span>
             <span className="fc-kicker">
               <i className="live-dot" aria-hidden="true" />
-              Live sky
+              Spacecraft orbits
             </span>
           </div>
-          <h3 className="fc-title">Real data, not make-believe.</h3>
+          <h3 className="fc-title">Where is Webb?</h3>
           <p className="fc-body">
-            NASA ephemerides and live orbital tracking keep the ISS, Hubble,
-            JWST and Kepler exactly where they should be.
+            SOL uses JPL Horizons data to model Webb’s path and SGP4 to
+            estimate where the ISS travels above Earth.
           </p>
           <div className="fc-tags">
-            <span>JPL horizons</span>
-            <span>SGP4 tracking</span>
+            <span>JPL Horizons</span>
+            <span>SGP4 model</span>
             <span>NASA 3D</span>
           </div>
         </article>
@@ -773,10 +772,10 @@ export function FeaturesAct({
             <span>04</span>
             <span className="fc-kicker">True to scale</span>
           </div>
-          <h3 className="fc-title">The scale slider.</h3>
+          <h3 className="fc-title">Explore scale.</h3>
           <p className="fc-body">
-            Storybook size to real span. Drag it and feel how vast space really
-            is.
+            Preview how scale works here. In SOL, change planet size or
+            switch to true scale.
           </p>
           <div className="scale-control">
             <input
@@ -804,17 +803,17 @@ export function FeaturesAct({
         <article className="feature-card fade-up" style={cardDelay(0.38)}>
           <div className="fc-top">
             <span>05</span>
-            <span className="fc-kicker">For small hands</span>
+            <span className="fc-kicker">Science labs</span>
           </div>
-          <h3 className="fc-title">Made for ages 6–12.</h3>
+          <h3 className="fc-title">See hidden details.</h3>
           <p className="fc-body">
-            Big touch targets, read-along facts and gentle pacing. No ads, no
-            chat, no surprise purchases. Just space.
+            Compare layers on Earth and Mars, then see how the Sun looks
+            at different wavelengths.
           </p>
           <div className="fc-tags">
-            <span>No ads</span>
-            <span>Offline ready</span>
-            <span>Parent-friendly</span>
+            <span>Sun Lab</span>
+            <span>Earth Lab</span>
+            <span>Mars Lab</span>
           </div>
         </article>
       </div>
@@ -828,7 +827,7 @@ export function FeaturesAct({
             target="_blank"
             rel="noreferrer"
           >
-            open-source notes ↗
+            project notes ↗
           </a>
         </span>
       </div>
@@ -874,13 +873,13 @@ export function FinaleAct({ active }: { active: boolean }) {
 
         <div className="finale-badges fade-up" style={delayStyle(0.36)}>
           <span className="badge">
-            iOS <i>coming soon</i>
+            Planets <i>8</i>
           </span>
           <span className="badge">
-            Android <i>coming soon</i>
+            Moons <i>10</i>
           </span>
           <span className="badge">
-            Web <i>in beta</i>
+            Dwarf planets <i>5</i>
           </span>
         </div>
 
@@ -891,7 +890,7 @@ export function FinaleAct({ active }: { active: boolean }) {
           </div>
           <div>
             <strong>23</strong>
-            <span>Walkable worlds</span>
+            <span>POV worlds</span>
           </div>
           <div>
             <strong>17</strong>
@@ -899,7 +898,7 @@ export function FinaleAct({ active }: { active: boolean }) {
           </div>
           <div>
             <strong>4K</strong>
-            <span>Real textures</span>
+            <span>Textures</span>
           </div>
         </div>
 
@@ -922,7 +921,7 @@ export function FinaleAct({ active }: { active: boolean }) {
       </div>
 
       <div className="finale-orbylabel fade-up" style={delayStyle(0.5)} aria-hidden="true">
-        <span>Sol · live orrery</span>
+        <span>SOL · 3D orrery</span>
         <span>43 searchable objects</span>
       </div>
 
@@ -934,7 +933,7 @@ export function FinaleAct({ active }: { active: boolean }) {
             target="_blank"
             rel="noreferrer"
           >
-            Open-source heart ↗
+            App source ↗
           </a>
           <button type="button" onClick={() => goToT(0)}>
             Back to the launch pad ↑
