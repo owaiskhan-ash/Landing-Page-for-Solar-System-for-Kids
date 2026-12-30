@@ -54,59 +54,226 @@
 
     <title>SOL: Solar System for Kids · An interactive 3D universe</title>
 
-    <!-- Instant splash (pre-React): same SOL wordmark as the in-app Loader,
-         so first paint is never a blank/black flash. React replaces #root
-         on mount and the Loader component continues seamlessly. -->
     <style>
-      html { background: #04060b; }
-      #boot-splash {
-        position: fixed; inset: 0; z-index: 100;
-        display: flex; align-items: center; justify-content: center;
-        background: radial-gradient(80% 70% at 50% 45%, #0a0f1a 0%, #04060b 62%, #020308 100%);
-        color: #f3eee4;
+      html { background: #04060b }
+      .sol-boot {
+        --font-display: "Josefin Sans Variable", "Futura", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+        --font-mono: "JetBrains Mono Variable", "SFMono-Regular", Menlo, Consolas, monospace;
+        transition: opacity .45s ease;
       }
-      .boot-inner { display: flex; flex-direction: column; align-items: center; gap: 15px; padding: 24px; text-align: center; }
-      .boot-stage { position: relative; display: grid; place-items: center; width: min(430px, 86vw); padding: 34px 0 10px; }
-      .boot-halo { position: absolute; top: 50%; left: 50%; width: min(370px, 80vw); height: auto; overflow: visible; opacity: 0.5; animation: bootSpin 26s linear infinite; }
-      @keyframes bootSpin { to { transform: translate(-50%, -50%) rotate(360deg); } }
-      .boot-halo { transform: translate(-50%, -50%); }
-      .boot-word { position: relative; width: min(340px, 66vw); height: auto; overflow: visible; }
-      .boot-title { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 20px; line-height: 1.2; color: rgba(243, 238, 228, 0.86); }
-      .boot-bar { position: relative; width: 180px; height: 1px; overflow: hidden; background: rgba(243, 238, 228, 0.14); }
-      .boot-bar i { position: absolute; inset: 0; display: block; background: linear-gradient(90deg, transparent, #ffb15c, #f3eee4); animation: bootSweep 1.7s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
-      @keyframes bootSweep { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
-      .boot-micro { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 7.5px; line-height: 1.6; letter-spacing: 0.17em; text-transform: uppercase; color: rgba(243, 238, 228, 0.36); }
+      .sol-boot.complete { opacity: 0; pointer-events: none }
+      .sol-boot, .sol-boot * { box-sizing: border-box; margin: 0 }
+      @media (prefers-reduced-motion: reduce) { .sol-boot { transition: none } }
+      .sol-boot {
+        --diameter: min(55vw, 38dvh, 390px);
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: safe center;
+        gap: clamp(55px, 11dvh, 130px);
+        padding: max(12px, env(safe-area-inset-top)) 0 max(12px, env(safe-area-inset-bottom));
+        overflow: hidden auto;
+        background: radial-gradient(ellipse at 50% 40%, #101826, #050911 50%, #010205);
+        color: #fff6e9;
+        font: 10px/1.6 var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+      .boot-sky { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none }
+      .eclipse-frame { width:100%; display:grid; place-items:center; overflow:clip; flex:none; padding-block:var(--diameter); margin-block:calc(-1 * var(--diameter)); pointer-events:none }
+      .eclipse {
+        position: relative;
+        flex: none;
+        width: var(--diameter);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: conic-gradient(from 10deg, #ff9748, #fff8db 13%, white 15%, #ffd292 22%, #cf6134 36%, #ffe9bd 61%, #ff973c 68%, #ab532e 83%, #ff9748);
+        box-shadow: 0 0 6px #fff2cb, 0 0 20px #ffa549, 0 0 58px #ec672e9c, 0 0 140px #fca86250;
+      }
+      .eclipse canvas {
+        position: absolute; width: 300%; height: 300%; max-width: none;
+        top: -100%; left: -100%; pointer-events:none;
+        animation: corona-drift 95s linear infinite;
+      }
+      @keyframes corona-drift { to { transform: rotate(360deg) } }
+      .eclipse-disc {
+        position: absolute; inset: clamp(1px,.18dvh,2px);
+        border-radius: 50%;
+        background: radial-gradient(circle at 89% 18%, #492b1e, #130f11 21%, #05060a 53%, #040509 75%, #201512);
+        box-shadow: inset 0 0 9px #ffae6255;
+        display: grid; place-content: center; text-align: center;
+      }
+      .eclipse-disc h1 {
+        font: 300 calc(var(--diameter) * .235)/1 var(--font-display);
+        padding-left: .28em; letter-spacing: .28em;
+        margin-top: .24em;
+      }
+      .eclipse-disc p {
+        color: #e7c7a6; text-transform: uppercase;
+        font-size: clamp(8px, calc(var(--diameter) * .035), 12px);
+        letter-spacing: .37em; padding-left: .37em;
+      }
+      .eclipse-flare {
+        position:absolute; left: 90%; top: 20%; translate: -50% -50%;
+        width: 35%; aspect-ratio: 1;
+        background: radial-gradient(circle, white 2%, #fff7d6 5%, #ffd996a8 14%, #ff922b44 31%, transparent 70%);
+        animation: flare-breathe 4s ease-in-out infinite alternate;
+      }
+      .eclipse-flare::after {
+        content:""; position:absolute; top:50%; height:1px; width:310%; left:-105%;
+        background: linear-gradient(90deg, transparent, #ffc57488, white, #ffc57488, transparent);
+      }
+      @keyframes flare-breathe { to { transform: scale(1.22); opacity:.82 } }
+      .boot-core { position: relative; width: min(330px, 78vw); color:#aebacc }
+      .boot-meter, .boot-files > div { display:flex; justify-content:space-between; gap:10px }
+      .boot-meter { align-items:baseline; text-transform:uppercase; letter-spacing:.21em; color:#e0e6ed }
+      .boot-meter span:last-child { color:#ffdaa8; font-size:14px; letter-spacing:.04em }
+      .boot-track { margin:9px 0 14px; height:2px; background:#ffffff20 }
+      .boot-track > div { height:100%; background:linear-gradient(90deg,#b96a35,#ffe8bc); box-shadow:0 0 9px #ffae5577; transition: width .2s linear }
+      .boot-files { height:80px; font-size:10px; line-height:1.85 }
+      .boot-files span:first-child { overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+      .boot-files span:last-child, .boot-files small { color:#8798af; font-size:9px; letter-spacing:.1em; text-transform:uppercase }
+      @media (max-height: 500px) and (orientation: landscape) {
+        .sol-boot { flex-direction:row; --diameter:min(32vw, 55dvh); gap:9vw }
+        .eclipse-frame { width: 48vw; margin-inline:-8vw; padding-block:0; height:100%; mask-image:radial-gradient(ellipse closest-side, black 68%, transparent 100%) }
+        .boot-core { width:42vw }
+      }
       @media (prefers-reduced-motion: reduce) {
-        .boot-halo, .boot-bar i { animation: none !important; }
+        .eclipse canvas, .eclipse-flare { animation:none }
+        .boot-track > div { transition:none }
       }
     </style>
   </head>
   <body>
-    <div id="root">
-      <div id="boot-splash" role="status" aria-label="Loading the solar system">
-        <div class="boot-inner">
-          <div class="boot-stage" aria-hidden="true">
-            <svg class="boot-halo" viewBox="0 0 220 220" fill="none">
-              <circle cx="110" cy="110" r="96" stroke="rgba(243,238,228,.2)" stroke-width="1" stroke-dasharray="2 8"/>
-              <circle cx="110" cy="110" r="66" stroke="rgba(243,238,228,.14)" stroke-width="1" stroke-dasharray="2 8"/>
-              <circle cx="110" cy="110" r="38" stroke="rgba(255,177,92,.4)" stroke-width="1" stroke-dasharray="3 6"/>
-              <circle cx="110" cy="14" r="4.2" fill="#f3eee4"/>
-              <circle cx="110" cy="44" r="3.1" fill="#8fc7ff"/>
-            </svg>
-            <svg class="boot-word" viewBox="0 0 293 112" aria-hidden="true">
-              <text x="0" y="76" font-family="'Josefin Sans Variable','Josefin Sans',sans-serif" font-size="100" font-weight="200" fill="#f3eee4">S</text>
-              <circle cx="144.5" cy="39.5" r="36.5" fill="none" stroke="#f3eee4" stroke-width="3"/>
-              <circle cx="133.5" cy="25.5" r="2.2" fill="#ffb15c"/>
-              <text x="233" y="76" font-family="'Josefin Sans Variable','Josefin Sans',sans-serif" font-size="100" font-weight="200" fill="#f3eee4">L</text>
-              <text x="0" y="106" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="17.5" fill="#f3eee4" fill-opacity="0.58" textLength="293" lengthAdjust="spacing">SOLAR SYSTEM FOR KIDS</text>
-            </svg>
-          </div>
-          <div class="boot-title">Calibrating the solar system</div>
-          <div class="boot-bar" aria-hidden="true"><i></i></div>
-          <div class="boot-micro">NASA open data · 43 objects · 23 POV worlds</div>
+    <!-- Keep a single eclipse visible while React mounts the tour. -->
+    <div class="sol-boot">
+      <canvas class="boot-sky" aria-hidden="true"></canvas>
+      <div class="eclipse-frame" aria-hidden="true">
+        <div class="eclipse">
+          <canvas width="1200" height="1200"></canvas>
+          <div class="eclipse-disc"><h1>SOL</h1><p>Solar System</p></div>
+          <div class="eclipse-flare"></div>
+        </div>
+      </div>
+      <div class="boot-core">
+        <div class="boot-meter"><span>Loading website</span><span class="boot-percent">0%</span></div>
+        <div role="progressbar" aria-label="Loading website" aria-valuenow="0" class="boot-track">
+          <div style="width: 0%"></div>
+        </div>
+        <div class="boot-files">
+          <div data-step="Page"><span>Page</span><span>Layout</span></div>
+          <div data-step="Fonts"><span>Fonts</span><span>Typography</span></div>
+          <div data-step="First view"><span>First view</span><span>Tour</span></div>
         </div>
       </div>
     </div>
+    <script>
+    (() => {
+        const boot = document.querySelector(".sol-boot");
+        const track = boot.querySelector(".boot-track");
+        const pending = new Set(["Page", "Fonts", "First view"]);
+        const files = boot.querySelector(".boot-files");
+        const fallback = setTimeout(() => {
+          if (!pending.has("First view")) boot.remove();
+          else window.addEventListener("sol:first-view", () => boot.remove(), { once: true });
+        }, 12000);
+        const finish = step => {
+          if (!pending.delete(step)) return;
+          files.querySelector('[data-step="' + step + '"]').remove();
+          const percent = Math.round(100 * (3 - pending.size) / 3);
+          boot.querySelector(".boot-percent").textContent = percent + "%";
+          track.setAttribute("aria-valuenow", percent);
+          track.firstElementChild.style.width = percent + "%";
+          if (pending.size) return;
+          clearTimeout(fallback);
+          const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          setTimeout(() => {
+            boot.classList.add("complete");
+            setTimeout(() => boot.remove(), reduced ? 0 : 500);
+          }, reduced ? 0 : 230);
+        };
+        window.addEventListener("load", () => {
+          finish("Page");
+          if (document.fonts) document.fonts.ready.then(() => finish("Fonts"));
+          else finish("Fonts");
+        }, { once: true });
+        window.addEventListener("sol:first-view", () => finish("First view"), { once: true });
+        const sky = boot.querySelector(".boot-sky");
+        const rays = boot.querySelector(".eclipse canvas");
+        const ctx = rays.getContext("2d");
+        if (!ctx) return;
+        let seed = 814;
+        const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+        const paintSky = () => {
+          const w = sky.clientWidth, h = sky.clientHeight;
+          const density = Math.min(2, devicePixelRatio, 1920 / Math.max(w, h));
+          sky.width = w * density;
+          sky.height = h * density;
+          const c = sky.getContext("2d");
+          if (!c) return;
+          c.scale(density, density);
+          seed = 123;
+          for (let i = 0; i < Math.min(2600, w * h / 680); i++) {
+            const x = random() * w, y = random() * h;
+            const dim = w > h && h <= 500 ? x > w * .5 : y > h * .58;
+            const power = random() ** 5 * (dim ? .18 : 1);
+            c.fillStyle = i % 3 ? "#d1e4ff" : "#ffe2bc";
+            c.globalAlpha = .2 + .7 * power;
+            c.beginPath();
+            c.arc(x, y, .32 + power * .64, 0, 2 * Math.PI);
+            c.fill();
+            if (power > .88) {
+              c.globalAlpha = .15;
+              c.fillRect(x - 3, y, 6, .5);
+              c.fillRect(x, y - 3, .5, 6);
+            }
+          }
+        };
+        // Work in units of one eclipse radius.
+        const r = rays.width / 6;
+        ctx.setTransform(r, 0, 0, r, r * 3, r * 3);
+        ctx.clearRect(-3, -3, 6, 6);
+        ctx.globalCompositeOperation = "lighter";
+        const light = ctx.createLinearGradient(1, 0, 2, 0);
+        light.addColorStop(0, "#ffe1ab");
+        light.addColorStop(.12, "#ffa75e99");
+        light.addColorStop(.46, "#ff752633");
+        light.addColorStop(1, "#ff793300");
+        ctx.strokeStyle = light;
+        for (let i = 0; i < 3200; i++) {
+          const a = random() * Math.PI * 2;
+          const peak = Math.abs(Math.cos(a + .35)) ** 7;
+          const length = (.12 + .78 * peak + .22 * Math.sin(9*a)**2 + .1 * Math.sin(23*a)) * (.18 + random()**2);
+          ctx.save();
+          ctx.rotate(a);
+          ctx.translate(1, 0);
+          ctx.scale(length, 1);
+          ctx.translate(-1, 0);
+          ctx.globalAlpha = .016 + random() * .08;
+          ctx.lineWidth = .002 + random() ** 4 * .025;
+          ctx.beginPath();
+          ctx.moveTo(.98, 0);
+          ctx.quadraticCurveTo(1.4, .008 * Math.cos(21*a), 2, length * .14 * Math.sin(6*a));
+          ctx.stroke();
+          ctx.restore();
+        }
+        paintSky();
+        if (!window.ResizeObserver) return;
+        const observer = new ResizeObserver(paintSky);
+        observer.observe(sky);
+
+        const removal = new MutationObserver(() => {
+          if (!boot.isConnected) {
+            observer.disconnect();
+            removal.disconnect();
+          }
+        });
+        removal.observe(document.body, { childList: true });
+      })();
+    </script>
+    <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
