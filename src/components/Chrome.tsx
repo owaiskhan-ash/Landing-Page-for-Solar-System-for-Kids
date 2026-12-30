@@ -48,7 +48,7 @@ export function SiteNav({ activeAct }: { activeAct: number }) {
       <div className="nav-right">
         <span className="nav-status">
           <i aria-hidden="true" />
-          NASA OPEN DATA · 28 OBJECTS
+          NASA OPEN DATA · 43 OBJECTS
         </span>
         <a className="btn btn--cream btn--sm" href="https://sol.justsimpleapps.online/" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none" }}>
           Open app
@@ -153,7 +153,7 @@ export function Loader({
           <i />
         </div>
         <div className="loader-micro">
-          NASA open data · 28 objects · 23 walkable worlds
+          NASA open data · 43 objects · 23 walkable worlds
         </div>
       </div>
     </div>
