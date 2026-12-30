@@ -113,7 +113,7 @@ export function HeroAct({
       <div className="hero-foot fade-up" style={delayStyle(0.66)}>
         <dl className="hero-stats">
           <div>
-            <dd>28</dd>
+            <dd>43</dd>
             <dt>Objects to explore</dt>
           </div>
           <div>
@@ -121,8 +121,8 @@ export function HeroAct({
             <dt>Walkable worlds</dt>
           </div>
           <div>
-            <dd>4</dd>
-            <dt>Live spacecraft</dt>
+            <dd>17</dd>
+            <dt>Spacecraft</dt>
           </div>
         </dl>
         <p className="hero-foot-note">
@@ -666,14 +666,14 @@ export function FeaturesAct({
               <span>01</span>
               <span className="fc-kicker">One connected universe</span>
             </div>
-            <h3 className="fc-title">28 objects. Zero dead ends.</h3>
+            <h3 className="fc-title">43 objects. Zero dead ends.</h3>
             <p className="fc-body">
-              The Sun, eight planets, five dwarf planets, ten moons and four
-              real spacecraft, all in one place, all one tap away.
+              Explore the Sun, eight planets, five dwarf planets, ten moons and
+              17 spacecraft. Find Halley’s Comet and ʻOumuamua, too.
             </p>
             <div className="fc-tags">
               <span>23 walkable worlds</span>
-              <span>28 objects</span>
+              <span>43 objects</span>
             </div>
           </div>
         </article>
@@ -861,8 +861,8 @@ export function FinaleAct({ active }: { active: boolean }) {
         </h2>
 
         <p className="lede fade-up" style={delayStyle(0.18)}>
-          Give your explorer a universe to grow into. Start free with the Sun,
-          Earth and Moon, then unlock all 28 objects and 23 worlds with SOL+.
+          Search all 43 objects, explore 23 worlds up close or follow
+          a spacecraft on its journey.
         </p>
 
         <div className="access-form fade-up" style={delayStyle(0.26)}>
@@ -886,7 +886,7 @@ export function FinaleAct({ active }: { active: boolean }) {
 
         <div className="finale-stats fade-up" style={delayStyle(0.42)}>
           <div>
-            <strong>28</strong>
+            <strong>43</strong>
             <span>Objects</span>
           </div>
           <div>
@@ -894,8 +894,8 @@ export function FinaleAct({ active }: { active: boolean }) {
             <span>Walkable worlds</span>
           </div>
           <div>
-            <strong>4</strong>
-            <span>Live spacecraft</span>
+            <strong>17</strong>
+            <span>Spacecraft</span>
           </div>
           <div>
             <strong>4K</strong>
@@ -923,7 +923,7 @@ export function FinaleAct({ active }: { active: boolean }) {
 
       <div className="finale-orbylabel fade-up" style={delayStyle(0.5)} aria-hidden="true">
         <span>Sol · live orrery</span>
-        <span>28 objects in motion</span>
+        <span>43 searchable objects</span>
       </div>
 
       <footer className="finale-foot">
