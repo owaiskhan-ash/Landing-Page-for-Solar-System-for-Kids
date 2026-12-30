@@ -2472,157 +2472,7 @@ svg {
   color: var(--paper);
 }
 
-/* =================================================================== loader */
-
-.loader {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: radial-gradient(80% 70% at 50% 45%, #0a0f1a 0%, #04060b 62%, #020308 100%);
-  color: var(--paper);
-  opacity: 1;
-  transition: opacity 0.85s ease, visibility 0s linear 0s;
-}
-.loader.is-hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 0.85s ease, visibility 0s linear 0.85s;
-}
-.loader-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 15px;
-  padding: 24px;
-  text-align: center;
-}
-.loader-orbit {
-  width: 118px;
-  height: 118px;
-  margin-bottom: 4px;
-}
-.loader-orbit svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-.loader-ring {
-  fill: none;
-  stroke: rgba(243, 238, 228, 0.2);
-  stroke-width: 1;
-  stroke-dasharray: 2 8;
-  transform-box: view-box;
-  transform-origin: 110px 110px;
-  animation: orbitSpin 26s linear infinite;
-}
-.loader-ring--b {
-  stroke: rgba(243, 238, 228, 0.14);
-  animation-duration: 18s;
-  animation-direction: reverse;
-}
-.loader-ring--c {
-  stroke: rgba(255, 177, 92, 0.4);
-  stroke-dasharray: 3 6;
-  animation-duration: 11s;
-}
-.loader-sun {
-  fill: var(--amber);
-  transform-box: fill-box;
-  transform-origin: center;
-  filter: drop-shadow(0 0 16px rgba(255, 177, 92, 0.85));
-  animation: sunBreath 2.4s ease-in-out infinite;
-}
-.loader-planet {
-  transform-box: view-box;
-  transform-origin: 110px 110px;
-  animation: orbitSpin 4.2s linear infinite;
-}
-.loader-planet--b {
-  animation-duration: 6.4s;
-  animation-direction: reverse;
-}
-.loader-planet--c {
-  animation-duration: 8.8s;
-}
-.loader-dot {
-  fill: var(--paper);
-}
-.loader-dot--blue {
-  fill: var(--azure);
-}
-.loader-dot--cream {
-  fill: #f3d9b8;
-}
-.loader-brand {
-  padding-left: 0.42em;
-  font-family: var(--font-display);
-  font-weight: 300;
-  font-size: 28px;
-  line-height: 1;
-  letter-spacing: 0.42em;
-  color: var(--paper);
-}
-.loader-stage {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: min(430px, 86vw);
-  padding: 34px 0 10px;
-}
-.loader-halo {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: min(370px, 80vw);
-  height: auto;
-  transform: translate(-50%, -50%);
-  overflow: visible;
-  opacity: 0.5;
-  pointer-events: none;
-}
-.loader-word {
-  position: relative;
-  width: min(340px, 66vw);
-  height: auto;
-  color: var(--paper);
-  filter: drop-shadow(0 6px 30px rgba(3, 5, 10, 0.55));
-}
-.loader-title {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 20px;
-  line-height: 1.2;
-  color: rgba(var(--paper-rgb), 0.86);
-}
-.loader-bar {
-  position: relative;
-  width: 180px;
-  height: 1px;
-  overflow: hidden;
-  background: rgba(243, 238, 228, 0.14);
-}
-.loader-bar i {
-  position: absolute;
-  inset: 0;
-  display: block;
-  background: linear-gradient(90deg, transparent, var(--amber), var(--paper));
-  animation: loaderSweep 1.7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-}
-.loader-micro {
-  font-family: var(--font-mono);
-  font-size: 7.5px;
-  line-height: 1.6;
-  letter-spacing: 0.17em;
-  text-transform: uppercase;
-  color: rgba(var(--paper-rgb), 0.36);
-}
-
-/* ================================================================= keyframes */
-
+/* Animations */
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -2700,14 +2550,6 @@ svg {
 @keyframes orbitSpin {
   to {
     transform: rotate(360deg);
-  }
-}
-@keyframes loaderSweep {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(100%);
   }
 }
 @keyframes sunBreath {
@@ -3767,9 +3609,6 @@ svg {
     animation-delay: 0s !important;
   }
   .orbit-spin,
-  .loader-planet,
-  .loader-ring,
-  .loader-sun,
   .scroll-track i,
   .scroll-hint i,
   .live-dot,
