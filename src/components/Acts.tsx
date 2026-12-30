@@ -11,7 +11,6 @@ import { SEARCH_OBJECTS, WORLDS, type SearchObject } from "@/lib/worlds";
 import {
   ArrowRight,
   ArrowUpRight,
-  Check,
   ChevronLeft,
   ChevronRight,
   MouseIcon,
@@ -840,21 +839,6 @@ export function FeaturesAct({
 /* =================================================================== finale */
 
 export function FinaleAct({ active }: { active: boolean }) {
-  const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "error" | "done">("idle");
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  const submit = (event: FormEvent) => {
-    event.preventDefault();
-    const valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
-    if (!valid) {
-      setStatus("error");
-      inputRef.current?.focus();
-      return;
-    }
-    setStatus("done");
-  };
-
   return (
     <section
       className="act act--finale"
@@ -881,75 +865,12 @@ export function FinaleAct({ active }: { active: boolean }) {
           Earth and Moon, then unlock all 28 objects and 23 worlds with SOL+.
         </p>
 
-        {status === "done" ? (
-          <div className="access-done fade-up" role="status">
-            <span className="access-check" aria-hidden="true">
-              <Check size={18} />
-            </span>
-            <div>
-              <strong>You’re on the list.</strong>
-              <span>
-                We’ll send word when SOL opens its doors. See you in orbit,
-                explorer.
-              </span>
-              <button
-                type="button"
-                className="text-link"
-                onClick={() => {
-                  setStatus("idle");
-                  setEmail("");
-                }}
-              >
-                Use another email
-              </button>
-            </div>
-          </div>
-        ) : (
-          <form
-            className="access-form fade-up"
-            style={delayStyle(0.26)}
-            onSubmit={submit}
-            noValidate
-          >
-            <label className="sr-only" htmlFor="access-email">
-              Parent’s email for early access
-            </label>
-            <div className={`access-field ${status === "error" ? "has-error" : ""}`}>
-              <span className="access-prompt" aria-hidden="true">
-                →
-              </span>
-              <input
-                id="access-email"
-                ref={inputRef}
-                type="email"
-                name="email"
-                inputMode="email"
-                autoComplete="email"
-                placeholder="Parent’s email for early access"
-                value={email}
-                onChange={(event) => {
-                  setEmail(event.target.value);
-                  if (status === "error") setStatus("idle");
-                }}
-                aria-invalid={status === "error"}
-                aria-describedby="access-note"
-              />
-              <button type="submit" className="btn btn--cream">
-                Get early access
-                <ArrowUpRight size={14} />
-              </button>
-            </div>
-            <p
-              id="access-note"
-              className={`form-note ${status === "error" ? "is-error" : ""}`}
-              aria-live="polite"
-            >
-              {status === "error"
-                ? "That address looks a little lost in space. Try again?"
-                : "Free to start · iOS, Android & web · No spam, ever."}
-            </p>
-          </form>
-        )}
+        <div className="access-form fade-up" style={delayStyle(0.26)}>
+          <a className="btn btn--cream" href="https://sol.justsimpleapps.online/" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none" }}>
+            Open SOL in your browser
+            <ArrowUpRight size={14} />
+          </a>
+        </div>
 
         <div className="finale-badges fade-up" style={delayStyle(0.36)}>
           <span className="badge">

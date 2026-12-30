@@ -50,14 +50,10 @@ export function SiteNav({ activeAct }: { activeAct: number }) {
           <i aria-hidden="true" />
           NASA OPEN DATA · 28 OBJECTS
         </span>
-        <button
-          type="button"
-          className="btn btn--cream btn--sm"
-          onClick={() => goToAct("finale", 0.16)}
-        >
-          Get early access
+        <a className="btn btn--cream btn--sm" href="https://sol.justsimpleapps.online/" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none" }}>
+          Open app
           <ArrowUpRight size={13} />
-        </button>
+        </a>
       </div>
     </header>
   );
