@@ -24,7 +24,6 @@ import {
 } from "./components/Acts";
 import {
   JourneyRail,
-  Loader,
   MobileChapterBar,
   SiteNav,
   TopProgress,
@@ -36,7 +35,6 @@ export default function App() {
   const [activeWorld, setActiveWorld] = useState(0);
   const [povWorld, setPovWorld] = useState<PovId>("mars");
   const [ready, setReady] = useState(false);
-  const [showLoader, setShowLoader] = useState(true);
   const [webgl, setWebgl] = useState<boolean | null>(null);
   const appRef = useRef<HTMLDivElement>(null);
 
@@ -61,8 +59,7 @@ export default function App() {
 
   useEffect(() => {
     if (!ready) return;
-    const timer = window.setTimeout(() => setShowLoader(false), 1050);
-    return () => window.clearTimeout(timer);
+    window.dispatchEvent(new Event("sol:first-view"));
   }, [ready]);
 
   // Backup: if the first rendered frames take too long, lift the curtain anyway.
@@ -237,7 +234,6 @@ export default function App() {
         style={{ height: `calc(var(--vh, 1vh) * ${SCROLL_UNITS + 100})` }}
       />
 
-      <Loader hidden={ready} mounted={showLoader} />
     </div>
   );
 }
