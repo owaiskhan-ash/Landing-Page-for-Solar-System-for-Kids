@@ -51,7 +51,7 @@ export const WORLDS: WorldDef[] = [
       "A tiny, cratered world that races around the Sun faster than any other planet.",
     stats: [
       { label: "Width", value: "4,879 km" },
-      { label: "Day", value: "59 Earth days" },
+      { label: "Rotation", value: "58.6 Earth days" },
       { label: "Year", value: "88 Earth days" },
       { label: "Moons", value: "0" },
     ],
@@ -82,7 +82,7 @@ export const WORLDS: WorldDef[] = [
       "Earth's fiery twin, hidden under thick golden clouds, and the hottest planet of all.",
     stats: [
       { label: "Width", value: "12,104 km" },
-      { label: "Day", value: "243 Earth days" },
+      { label: "Rotation", value: "243 Earth days" },
       { label: "Year", value: "225 Earth days" },
       { label: "Moons", value: "0" },
     ],
@@ -113,7 +113,7 @@ export const WORLDS: WorldDef[] = [
       "The only world we know with liquid oceans, breathable air and trees to climb.",
     stats: [
       { label: "Width", value: "12,742 km" },
-      { label: "Day", value: "24 hours" },
+      { label: "Rotation", value: "23h 56m" },
       { label: "Year", value: "365.25 days" },
       { label: "Moons", value: "1" },
     ],
@@ -141,10 +141,10 @@ export const WORLDS: WorldDef[] = [
     au: "1.52",
     accent: "#ff8a5c",
     blurb:
-      "A rusty desert with the tallest volcano and the deepest canyon in the solar system.",
+      "Home to Olympus Mons, a giant volcano, and the vast canyons of Valles Marineris.",
     stats: [
       { label: "Width", value: "6,779 km" },
-      { label: "Day", value: "24h 37m" },
+      { label: "Rotation", value: "24h 37m" },
       { label: "Year", value: "687 Earth days" },
       { label: "Moons", value: "2" },
     ],
@@ -175,9 +175,9 @@ export const WORLDS: WorldDef[] = [
       "Big enough to swallow 1,300 Earths, with a storm that has raged for centuries.",
     stats: [
       { label: "Width", value: "139,820 km" },
-      { label: "Day", value: "9h 56m" },
-      { label: "Year", value: "12 Earth years" },
-      { label: "Moons", value: "97" },
+      { label: "Rotation", value: "9h 56m" },
+      { label: "Year", value: "11.86 Earth years" },
+      { label: "Moons", value: "115" },
     ],
     radius: 2.2,
     x: -0.55,
@@ -207,9 +207,9 @@ export const WORLDS: WorldDef[] = [
       "Famous for its glittering rings: billions of pieces of ice, each on its own orbit.",
     stats: [
       { label: "Width", value: "116,460 km" },
-      { label: "Day", value: "10h 33m" },
+      { label: "Rotation", value: "10h 39m" },
       { label: "Year", value: "29.4 Earth years" },
-      { label: "Moons", value: "274" },
+      { label: "Moons", value: "293" },
     ],
     radius: 1.95,
     x: 0.95,
@@ -239,9 +239,9 @@ export const WORLDS: WorldDef[] = [
       "A pale-blue world tipped on its side, rolling around the Sun like a barrel.",
     stats: [
       { label: "Width", value: "50,724 km" },
-      { label: "Day", value: "17h 14m" },
+      { label: "Rotation", value: "17h 14m" },
       { label: "Year", value: "84 Earth years" },
-      { label: "Moons", value: "28" },
+      { label: "Moons", value: "29" },
     ],
     radius: 1.3,
     x: -1.0,
@@ -271,8 +271,8 @@ export const WORLDS: WorldDef[] = [
       "The farthest planet, where winds reach 2,000 km/h and one year takes 165 Earth years.",
     stats: [
       { label: "Width", value: "49,244 km" },
-      { label: "Day", value: "16h 06m" },
-      { label: "Year", value: "165 Earth years" },
+      { label: "Rotation", value: "16h 06m" },
+      { label: "Year", value: "164.8 Earth years" },
       { label: "Moons", value: "16" },
     ],
     radius: 1.25,
@@ -314,7 +314,7 @@ export const RAIL_SUN_DIR: [number, number, number] = [0.55, 0.35, 0.75];
 
 export interface SearchObject {
   label: string;
-  kind: "planet" | "star" | "moon" | "pov" | "spacecraft";
+  kind: "planet" | "star" | "moon" | "pov";
   hint: string;
   target:
     | { type: "world"; index: number }
@@ -327,16 +327,11 @@ export const SEARCH_OBJECTS: SearchObject[] = [
   ...WORLDS.map((world, index) => ({
     label: world.name,
     kind: "planet" as const,
-    hint: `${world.au} AU from the Sun`,
+    hint: `${world.au} AU on average`,
     target: { type: "world" as const, index },
   })),
   { label: "Moon", kind: "moon", hint: "Earth's sidekick", target: { type: "pov", id: "moon" } },
   { label: "Titan", kind: "moon", hint: "Stand on it · Surface POV", target: { type: "pov", id: "titan" } },
   { label: "Europa", kind: "moon", hint: "Stand on it · Surface POV", target: { type: "pov", id: "europa" } },
   { label: "Mars", kind: "pov", hint: "Stand on it · Surface POV", target: { type: "pov", id: "mars" } },
-  { label: "Moon Lab", kind: "spacecraft", hint: "Experiment in the lunar lab", target: { type: "act", id: "features" } },
-  { label: "ISS", kind: "spacecraft", hint: "International Space Station", target: { type: "act", id: "features" } },
-  { label: "Hubble", kind: "spacecraft", hint: "Hubble Space Telescope", target: { type: "act", id: "features" } },
-  { label: "JWST", kind: "spacecraft", hint: "James Webb Space Telescope", target: { type: "act", id: "features" } },
-  { label: "Kepler", kind: "spacecraft", hint: "Kepler Space Telescope", target: { type: "act", id: "features" } },
 ];

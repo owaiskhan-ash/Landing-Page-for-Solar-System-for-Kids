@@ -37,7 +37,7 @@ export const POV_WORLDS: PovWorldDef[] = [
     line: "Footprints left here in 1969 are still fresh because there is no wind to blow them away.",
     temp: "−173 → 127°C",
     gravity: "0.17 g",
-    sol: "29.5 Earth days",
+    sol: "27.3 Earth days",
     skyKind: "earth",
     sunGlow: 0.7,
     terrain: {
@@ -58,10 +58,10 @@ export const POV_WORLDS: PovWorldDef[] = [
     tab: "Mars",
     hudName: "Mars · the red desert",
     accent: "#ff8a55",
-    line: "Sunsets here are blue, and Olympus Mons is nearly three times as tall as Everest.",
+    line: "Dust in the Martian sky can turn the sunset blue around the Sun.",
     temp: "−63°C average",
     gravity: "0.38 g",
-    sol: "24h 39m (one sol)",
+    sol: "24h 37m",
     skyKind: "sun",
     sunGlow: 0.95,
     terrain: {

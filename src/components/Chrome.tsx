@@ -153,7 +153,7 @@ export function Loader({
           <i />
         </div>
         <div className="loader-micro">
-          NASA open data · 43 objects · 23 walkable worlds
+          NASA open data · 43 objects · 23 POV worlds
         </div>
       </div>
     </div>
