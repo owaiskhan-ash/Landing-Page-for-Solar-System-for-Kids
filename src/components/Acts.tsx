@@ -48,16 +48,12 @@ export function HeroAct({
       aria-labelledby="hero-title"
     >
       <div className="hero-copy">
-        <div className="eyebrow fade-up" style={delayStyle(0.05)}>
+        <h1 id="hero-title" className="eyebrow fade-up" style={delayStyle(0.05)}>
           <span className="eyebrow-dot" aria-hidden="true" />
-          Interactive 3D solar system
-          <span className="sep" aria-hidden="true">
-            /
-          </span>
-          for curious kids
-        </div>
+          Interactive 3D solar system for kids
+        </h1>
 
-        <h1 id="hero-title" className="hero-title">
+        <p className="hero-title">
           <span className="line-mask">
             <span className="line fade-line" style={delayStyle(0.14)}>
               Small steps.
@@ -68,12 +64,10 @@ export function HeroAct({
               Giant leaps.
             </span>
           </span>
-        </h1>
+        </p>
 
         <p className="hero-lede fade-up" style={delayStyle(0.36)}>
-          An immersive 3D solar system that turns “what’s out there?” into a
-          universe kids can touch. Fly past Saturn, stand on the Moon and follow
-          real spacecraft, right from a phone or browser.
+          SOL is a 3D solar system simulator for kids. Compare the eight planets, follow spacecraft or see Jupiter from Europa’s icy surface in your browser.
         </p>
 
         <div className="hero-actions fade-up" style={delayStyle(0.46)}>
@@ -113,7 +107,7 @@ export function HeroAct({
       <div className="hero-foot fade-up" style={delayStyle(0.66)}>
         <dl className="hero-stats">
           <div>
-            <dd>43</dd>
+            <dd>46</dd>
             <dt>Objects to explore</dt>
           </div>
           <div>
@@ -311,8 +305,7 @@ export function WorldsAct({
         </h2>
 
         <p className="lede worlds-lede fade-up" style={delayStyle(0.16)}>
-          From sun-scorched Mercury to windswept Neptune. Get close enough to
-          count the storms.
+          Explore the planets in order from the Sun, from Mercury to Neptune.
         </p>
 
         <ul className="world-list fade-up" style={delayStyle(0.24)} aria-label="Planets">
@@ -665,14 +658,14 @@ export function FeaturesAct({
               <span>01</span>
               <span className="fc-kicker">One connected universe</span>
             </div>
-            <h3 className="fc-title">43 objects to explore.</h3>
+            <h3 className="fc-title">46 objects to explore.</h3>
             <p className="fc-body">
-              Explore the Sun, eight planets, five dwarf planets, ten moons and
-              17 spacecraft. Find Halley’s Comet and ʻOumuamua, too.
+              Explore 43 solar system objects, then visit a black hole,
+              a magnetar and a pulsar in Deep Space.
             </p>
             <div className="fc-tags">
               <span>23 POV worlds</span>
-              <span>43 objects</span>
+              <span>46 objects</span>
             </div>
           </div>
         </article>
@@ -744,7 +737,7 @@ export function FeaturesAct({
               Nothing by that name… yet. Try “Mars” or “Titan”.
             </div>
           )}
-          <p className="fc-footnote">Search all 43 objects in the app.</p>
+          <p className="fc-footnote">Search all 46 objects in the app.</p>
         </article>
 
         <article className="feature-card fade-up" style={cardDelay(0.26)}>
@@ -860,7 +853,7 @@ export function FinaleAct({ active }: { active: boolean }) {
         </h2>
 
         <p className="lede fade-up" style={delayStyle(0.18)}>
-          Search all 43 objects, explore 23 worlds up close or follow
+          Search all 46 objects, explore 23 worlds up close or follow
           a spacecraft on its journey.
         </p>
 
@@ -885,7 +878,7 @@ export function FinaleAct({ active }: { active: boolean }) {
 
         <div className="finale-stats fade-up" style={delayStyle(0.42)}>
           <div>
-            <strong>43</strong>
+            <strong>46</strong>
             <span>Objects</span>
           </div>
           <div>
@@ -922,7 +915,7 @@ export function FinaleAct({ active }: { active: boolean }) {
 
       <div className="finale-orbylabel fade-up" style={delayStyle(0.5)} aria-hidden="true">
         <span>SOL · 3D orrery</span>
-        <span>43 searchable objects</span>
+        <span>46 searchable objects</span>
       </div>
 
       <footer className="finale-foot">
