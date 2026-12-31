@@ -48,7 +48,7 @@ export function SiteNav({ activeAct }: { activeAct: number }) {
       <div className="nav-right">
         <span className="nav-status">
           <i aria-hidden="true" />
-          NASA OPEN DATA · 43 OBJECTS
+          NASA OPEN DATA · 46 OBJECTS
         </span>
         <a className="btn btn--cream btn--sm" href="https://sol.justsimpleapps.online/" target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none" }}>
           Open app
